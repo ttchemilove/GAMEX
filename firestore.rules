@@ -1,0 +1,54 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function admin() {
+      return signedIn() && request.auth.uid == "9J8sLpPRCYaiQs7d0TDoTZoNfur2";
+    }
+    function owner(uid) { return signedIn() && request.auth.uid == uid; }
+
+    match /users/{uid} {
+      allow read: if admin() || owner(uid);
+      allow create: if owner(uid)
+        && request.resource.data.keys().hasAll(['name','email','role','createdAt','sellerStatus'])
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.role in ['buyer','seller','both']
+        && request.resource.data.sellerStatus in ['pending','not_applicable'];
+      allow update: if admin();
+      allow delete: if admin();
+    }
+
+    match /products/{productId} {
+      allow read: if resource.data.status == 'approved'
+        || admin()
+        || (signedIn() && resource.data.sellerId == request.auth.uid);
+      allow create: if signedIn()
+        && request.resource.data.sellerId == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.keys().hasAll(['title','description','price','category','sellerId','sellerEmail','status','createdAt'])
+        && request.resource.data.price is number
+        && request.resource.data.price > 0;
+      allow update: if admin()
+        || (signedIn()
+          && resource.data.sellerId == request.auth.uid
+          && resource.data.status == 'pending'
+          && request.resource.data.status == 'pending'
+          && request.resource.data.sellerId == resource.data.sellerId);
+      allow delete: if admin();
+    }
+
+    match /orders/{orderId} {
+      allow create: if signedIn()
+        && request.resource.data.buyerId == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.keys().hasAll(['productId','productTitle','price','buyerId','buyerEmail','sellerId','status','createdAt']);
+      allow read: if admin()
+        || (signedIn() && (resource.data.buyerId == request.auth.uid || resource.data.sellerId == request.auth.uid));
+      allow update, delete: if admin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
