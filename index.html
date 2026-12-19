@@ -5,105 +5,167 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GAMEX - Gaming Marketplace</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#07111f;color:white;font-family:Arial}
-header{background:#101e33;padding:18px;display:flex;justify-content:space-between;align-items:center}
+body{
+ margin:0;background:#07111f;color:white;
+ font-family:Arial,sans-serif
+}
+header{
+ background:#101e33;padding:16px;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;flex-wrap:wrap
+}
 .logo{font-size:27px;font-weight:bold;color:#38a5ff}
-main{max-width:700px;margin:auto;padding:18px}
-.panel{background:#14243a;padding:20px;border-radius:14px;margin:20px 0}
+main{max-width:700px;margin:auto;padding:15px}
+.panel{
+ background:#14243a;padding:20px;
+ border-radius:14px;margin:18px 0
+}
 h2{color:#55b4ff}
-input,select{width:100%;padding:14px;margin:8px 0;border:0;border-radius:8px}
-button{padding:13px;background:#1688e8;color:white;border:0;border-radius:8px;font-weight:bold;margin:5px 0;cursor:pointer}
+input,select{
+ width:100%;padding:14px;margin:8px 0;
+ border:0;border-radius:8px
+}
+button{
+ padding:13px;background:#1688e8;color:white;
+ border:0;border-radius:8px;font-weight:bold;
+ margin:5px 0;cursor:pointer
+}
+button:active{opacity:.8}
 .full{width:100%}
 .password{display:flex;gap:5px}
 .password input{flex:1;min-width:0}
 .password button{width:55px}
 #dashboard{display:none}
+#usersList{margin-top:15px}
+.user-card{
+ background:#203650;padding:13px;
+ margin:10px 0;border-radius:9px;
+ overflow-wrap:anywhere
+}
+.user-card p{margin:7px 0}
+.small{font-size:13px;color:#b8c9dc}
+#message{overflow-wrap:anywhere}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">🎮 GAMEX</div>
-<select id="language" onchange="changeLanguage()">
-<option value="fr">Français</option>
-<option value="ht">Kreyòl</option>
-<option value="en">English</option>
-<option value="es">Español</option>
-</select>
+ <div class="logo">🎮 GAMEX</div>
+ <select id="language" onchange="changeLanguage()">
+  <option value="fr">Français</option>
+  <option value="ht">Kreyòl</option>
+  <option value="en">English</option>
+  <option value="es">Español</option>
+ </select>
 </header>
 
 <main>
+
 <section class="panel">
-<h1>Bienvenue sur GAMEX</h1>
-<p>La marketplace internationale des jeux vidéo.</p>
+ <h1>Bienvenue sur GAMEX</h1>
+ <p>La marketplace internationale des jeux vidéo.</p>
+ <p>Achetez, vendez et développez votre univers gaming.</p>
 </section>
 
 <section class="panel" id="account">
-<h2>👤 Compte GAMEX</h2>
+ <h2>👤 Compte GAMEX</h2>
 
-<input id="name" placeholder="Nom complet">
-<input id="email" type="email" placeholder="Adresse e-mail">
+ <input id="name" placeholder="Nom complet">
+ <input id="email" type="email" placeholder="Adresse e-mail">
 
-<div class="password">
-<input id="password" type="password" placeholder="Mot de passe">
-<button type="button" onclick="togglePassword()">👁</button>
-</div>
+ <div class="password">
+  <input id="password" type="password"
+  placeholder="Mot de passe">
+  <button type="button" onclick="togglePassword()">👁</button>
+ </div>
 
-<label>Type de compte</label>
-<select id="role">
-<option value="buyer">Acheteur</option>
-<option value="seller">Vendeur</option>
-<option value="both">Acheteur et vendeur</option>
-</select>
+ <label>Type de compte</label>
+ <select id="role">
+  <option value="buyer">Acheteur</option>
+  <option value="seller">Vendeur</option>
+  <option value="both">Acheteur et vendeur</option>
+ </select>
 
-<button class="full" onclick="register()">Créer mon compte</button>
-<button class="full" onclick="login()">Se connecter</button>
-<button class="full" onclick="forgotPassword()">Mot de passe oublié ?</button>
-<p id="message"></p>
+ <button class="full" onclick="register()">Créer mon compte</button>
+ <button class="full" onclick="login()">Se connecter</button>
+ <button class="full" onclick="forgotPassword()">Mot de passe oublié ?</button>
+
+ <p id="message"></p>
 </section>
 
 <section class="panel" id="dashboard">
-<h2>Mon espace GAMEX</h2>
-<p id="welcome"></p>
-<p id="accountRole"></p>
-<div id="adminArea" style="display:none">
-<h2>👑 GAMEX Administration</h2>
-<p>Bienvenue dans votre espace administrateur principal.</p>
-<p>Gestion des utilisateurs, produits, commandes et championnats.</p>
-</div>
-<button onclick="logout()">Se déconnecter</button>
+ <h2>Mon espace GAMEX</h2>
+ <p id="welcome"></p>
+ <p id="accountRole"></p>
+
+ <div id="adminArea" style="display:none">
+  <hr>
+  <h2>👑 GAMEX Administration</h2>
+  <p>Bienvenue dans votre espace administrateur principal.</p>
+
+  <h3>Gestion des utilisateurs</h3>
+  <button class="full" onclick="loadUsers()">
+   Voir tous les utilisateurs
+  </button>
+
+  <div id="usersList"></div>
+
+  <hr>
+  <h3>Gestion GAMEX</h3>
+  <p>Gestion des produits, commandes, paiements et championnats.</p>
+  <p class="small">Ces modules seront ajoutés progressivement.</p>
+ </div>
+
+ <button class="full" onclick="logout()">Se déconnecter</button>
 </section>
 
 <section class="panel">
-<h2>🏆 GAMEX Champions</h2>
-<p>Espas chanpyona GAMEX la ap vini.</p>
-<h2>🛒 Boutique GAMEX</h2>
-<p>Espas acha ak lavant jwèt videyo.</p>
+ <h2>🏆 GAMEX Champions</h2>
+ <p>Espas chanpyona GAMEX la ap vini.</p>
+
+ <h2>🛒 Boutique GAMEX</h2>
+ <p>Espas acha ak lavant jwèt videyo.</p>
+
+ <h2>🎮 Nos jeux</h2>
+ <p>DLS • FC Mobile • eFootball • Free Fire • PUBG • COD Mobile</p>
 </section>
+
 </main>
 
 <script type="module">
+
 import {initializeApp}
 from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
 import {
-getAuth,createUserWithEmailAndPassword,
-signInWithEmailAndPassword,sendPasswordResetEmail,
-onAuthStateChanged,signOut
+ getAuth,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ sendPasswordResetEmail,
+ onAuthStateChanged,
+ signOut
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 import {
-getFirestore,doc,setDoc,getDoc
+ getFirestore,
+ doc,
+ setDoc,
+ getDoc,
+ getDocs,
+ collection
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig={
-apiKey:"AIzaSyCIyKkhKmGg7uOEW8txMjSPhnz1YcSu8DA",
-authDomain:"gamex-b3eb0.firebaseapp.com",
-projectId:"gamex-b3eb0",
-storageBucket:"gamex-b3eb0.firebasestorage.app",
-messagingSenderId:"389003307916",
-appId:"1:389003307916:web:def638f01fe2e1de0404a9"
+ apiKey:"AIzaSyCIyKkhKmGg7uOEW8txMjSPhnz1YcSu8DA",
+ authDomain:"gamex-b3eb0.firebaseapp.com",
+ projectId:"gamex-b3eb0",
+ storageBucket:"gamex-b3eb0.firebasestorage.app",
+ messagingSenderId:"389003307916",
+ appId:"1:389003307916:web:def638f01fe2e1de0404a9"
 };
 
 const app=initializeApp(firebaseConfig);
@@ -113,81 +175,173 @@ const db=getFirestore(app);
 const ADMIN_UID="9J8sLpPRCYaiQs7d0TDoTZoNfur2";
 
 const $=id=>document.getElementById(id);
-function msg(t){$("message").textContent=t;}
+
+function msg(t){
+ $("message").textContent=t;
+}
 
 window.togglePassword=()=>{
-$("password").type=$("password").type==="password"?"text":"password";
+ $("password").type=
+ $("password").type==="password"?"text":"password";
 };
 
 window.register=async()=>{
-const name=$("name").value.trim();
-const email=$("email").value.trim();
-const password=$("password").value;
-const role=$("role").value;
+ const name=$("name").value.trim();
+ const email=$("email").value.trim();
+ const password=$("password").value;
+ const role=$("role").value;
 
-if(!name||!email||!password){
-msg("Remplissez tous les champs.");
-return;
-}
-if(password.length<6){
-msg("Le mot de passe doit contenir 6 caractères minimum.");
-return;
-}
-try{
-const result=await createUserWithEmailAndPassword(auth,email,password);
-await setDoc(doc(db,"users",result.user.uid),{
-name,email,role,createdAt:new Date().toISOString()
-});
-msg("Compte créé avec succès !");
-}catch(e){msg("Erreur : "+e.message);}
+ if(!name||!email||!password){
+  msg("Remplissez tous les champs.");
+  return;
+ }
+
+ if(password.length<6){
+  msg("Le mot de passe doit contenir 6 caractères minimum.");
+  return;
+ }
+
+ try{
+  const result=await createUserWithEmailAndPassword(
+   auth,email,password
+  );
+
+  await setDoc(doc(db,"users",result.user.uid),{
+   name:name,
+   email:email,
+   role:role,
+   createdAt:new Date().toISOString()
+  });
+
+  msg("Compte créé avec succès !");
+ }catch(e){
+  msg("Erreur : "+e.message);
+ }
 };
 
 window.login=async()=>{
-try{
-await signInWithEmailAndPassword(
-auth,$("email").value.trim(),$("password").value
-);
-msg("Connexion réussie !");
-}catch(e){msg("Erreur : "+e.message);}
+ const email=$("email").value.trim();
+ const password=$("password").value;
+
+ if(!email||!password){
+  msg("Entrez votre e-mail et votre mot de passe.");
+  return;
+ }
+
+ try{
+  await signInWithEmailAndPassword(auth,email,password);
+  msg("Connexion réussie !");
+ }catch(e){
+  msg("Erreur : "+e.message);
+ }
 };
 
 window.forgotPassword=async()=>{
-const email=$("email").value.trim();
-if(!email){msg("Entrez votre adresse e-mail.");return;}
-try{
-await sendPasswordResetEmail(auth,email);
-msg("Lien de réinitialisation envoyé par e-mail.");
-}catch(e){msg("Erreur : "+e.message);}
+ const email=$("email").value.trim();
+
+ if(!email){
+  msg("Entrez votre adresse e-mail.");
+  return;
+ }
+
+ try{
+  await sendPasswordResetEmail(auth,email);
+  msg("Lien de réinitialisation envoyé par e-mail.");
+ }catch(e){
+  msg("Erreur : "+e.message);
+ }
 };
 
-window.logout=async()=>{await signOut(auth);};
+window.logout=async()=>{
+ await signOut(auth);
+};
+
+window.loadUsers=async()=>{
+ const list=$("usersList");
+ list.textContent="Chargement des utilisateurs...";
+
+ if(!auth.currentUser ||
+    auth.currentUser.uid!==ADMIN_UID){
+  list.textContent="Accès refusé.";
+  return;
+ }
+
+ try{
+  const result=await getDocs(collection(db,"users"));
+  list.textContent="";
+
+  if(result.empty){
+   list.textContent="Aucun utilisateur pour le moment.";
+   return;
+  }
+
+  result.forEach(item=>{
+   const u=item.data();
+
+   const card=document.createElement("div");
+   card.className="user-card";
+
+   const name=document.createElement("p");
+   name.textContent="Nom : "+(u.name||"Non indiqué");
+
+   const email=document.createElement("p");
+   email.textContent="Email : "+(u.email||"Non indiqué");
+
+   const role=document.createElement("p");
+   role.textContent="Compte : "+(u.role||"Non indiqué");
+
+   const date=document.createElement("p");
+   date.textContent="Inscription : "+(u.createdAt||"Non indiquée");
+
+   card.append(name,email,role,date);
+   list.appendChild(card);
+  });
+
+ }catch(e){
+  list.textContent="Erreur de chargement : "+e.message;
+ }
+};
 
 onAuthStateChanged(auth,async user=>{
-if(!user){
-$("account").style.display="block";
-$("dashboard").style.display="none";
-return;
-}
-$("account").style.display="none";
-$("dashboard").style.display="block";
-$("welcome").textContent="Connecté : "+user.email;
 
-if(user.uid===ADMIN_UID){
-$("adminArea").style.display="block";
-$("accountRole").textContent="Administrateur principal";
-}else{
-$("adminArea").style.display="none";
-try{
-const profile=await getDoc(doc(db,"users",user.uid));
-$("accountRole").textContent=profile.exists()?
-"Compte : "+profile.data().role:"Profil en attente";
-}catch(e){$("accountRole").textContent="Profil GAMEX";}
-}
+ if(!user){
+  $("account").style.display="block";
+  $("dashboard").style.display="none";
+  $("usersList").textContent="";
+  return;
+ }
+
+ $("account").style.display="none";
+ $("dashboard").style.display="block";
+ $("welcome").textContent="Connecté : "+user.email;
+
+ if(user.uid===ADMIN_UID){
+
+  $("adminArea").style.display="block";
+  $("accountRole").textContent="Administrateur principal";
+
+ }else{
+
+  $("adminArea").style.display="none";
+
+  try{
+   const profile=await getDoc(doc(db,"users",user.uid));
+
+   $("accountRole").textContent=profile.exists()
+    ?"Compte : "+profile.data().role
+    :"Profil en attente";
+
+  }catch(e){
+   $("accountRole").textContent="Profil GAMEX";
+  }
+ }
 });
 
 window.changeLanguage=()=>{
-document.documentElement.lang=$("language").value;
+ const lang=$("language").value;
+ document.documentElement.lang=lang;
 };
+
 </script>
 </body>
 </html>
