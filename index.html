@@ -186,5 +186,44 @@ document.getElementById("language").value=saved;
 changeLanguage();
 }
 </script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {
+  getAuth,
+  createUserWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCIyKkhKmGg7uOEW8txMjSPhnz1YcSu8DA",
+  authDomain: "gamex-b3eb0.firebaseapp.com",
+  projectId: "gamex-b3eb0",
+  storageBucket: "gamex-b3eb0.firebasestorage.app",
+  messagingSenderId: "389003307916",
+  appId: "1:389003307916:web:def638f01fe2e1de0404a9"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+window.register = async function() {
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const role = document.getElementById("role").value;
+  const message = document.getElementById("accountMessage");
+
+  if (!name || !email || !password) {
+    message.textContent = "Remplissez tous les champs.";
+    return;
+  }
+
+  try {
+    const result = await createUserWithEmailAndPassword(auth, email, password);
+    message.textContent = "Compte GAMEX créé avec succès !";
+  } catch (error) {
+    message.textContent = "Erreur : " + error.message;
+  }
+};
+</script>
 </body>
 </html>
