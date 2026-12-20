@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="fr">
 <head>
@@ -7,11 +8,22 @@
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
+
 <header class="topbar">
   <a class="brand" href="#">🎮 GAMEX</a>
-  <nav><a href="#shop">Boutique</a><a href="#champions">Champions</a><a href="#account">Compte</a></nav>
-  <select id="language" aria-label="Langue"><option value="fr">Français</option><option value="ht">Kreyòl</option><option value="en">English</option><option value="es">Español</option></select>
+  <nav>
+    <a href="#shop">Boutique</a>
+    <a href="#champions">Champions</a>
+    <a href="#account">Compte</a>
+  </nav>
+  <select id="language" aria-label="Langue">
+    <option value="fr">Français</option>
+    <option value="ht">Kreyòl</option>
+    <option value="en">English</option>
+    <option value="es">Español</option>
+  </select>
 </header>
+
 <main>
   <section class="hero">
     <p class="eyebrow">GAMING • COMMERCE • COMPÉTITION</p>
@@ -23,18 +35,35 @@
   <section id="account" class="panel">
     <h2>👤 Compte GAMEX</h2>
     <div id="authArea">
-      <label>Nom complet<input id="name" autocomplete="name" placeholder="Votre nom"></label>
-      <label>Adresse e-mail<input id="email" type="email" autocomplete="email" placeholder="nom@exemple.com"></label>
+      <label>Nom complet
+        <input id="name" autocomplete="name" placeholder="Votre nom">
+      </label>
+      <label>Adresse e-mail
+        <input id="email" type="email" autocomplete="email" placeholder="nom@exemple.com">
+      </label>
       <label>Mot de passe
-        <span class="password-row"><input id="password" type="password" autocomplete="current-password" placeholder="6 caractères minimum"><button type="button" class="secondary" id="togglePassword">Afficher</button></span>
+        <span class="password-row">
+          <input id="password" type="password" autocomplete="current-password" placeholder="6 caractères minimum">
+          <button type="button" class="secondary" id="togglePassword">Afficher</button>
+        </span>
       </label>
       <label>Type de compte
-        <select id="role"><option value="buyer">Acheteur</option><option value="seller">Vendeur</option><option value="both">Acheteur et vendeur</option></select>
+        <select id="role">
+          <option value="buyer">Acheteur</option>
+          <option value="seller">Vendeur</option>
+          <option value="both">Acheteur et vendeur</option>
+        </select>
       </label>
-      <div class="actions"><button id="registerBtn">Créer mon compte</button><button id="loginBtn" class="secondary">Se connecter</button><button id="resetBtn" class="ghost">Mot de passe oublié</button></div>
+      <div class="actions">
+        <button id="registerBtn">Créer mon compte</button>
+        <button id="loginBtn" class="secondary">Se connecter</button>
+        <button id="resetBtn" class="ghost">Mot de passe oublié</button>
+      </div>
     </div>
+
     <div id="signedIn" hidden>
-      <p id="welcome"></p><p id="roleStatus" class="muted"></p>
+      <p id="welcome"></p>
+      <p id="roleStatus" class="muted"></p>
       <button id="logoutBtn" class="secondary">Se déconnecter</button>
     </div>
     <p id="notice" role="status" class="notice"></p>
@@ -44,45 +73,104 @@
     <h2>🏪 Espace vendeur</h2>
     <p id="sellerStatus" class="muted"></p>
     <form id="productForm">
-      <label>Nom du produit<input id="productTitle" required maxlength="100"></label>
-      <label>Description<textarea id="productDescription" required maxlength="1500"></textarea></label>
-      <label>Prix (USD)<input id="productPrice" type="number" min="0.01" step="0.01" required></label>
-      <label>Catégorie<select id="productCategory"><option>Jeux et comptes</option><option>Accessoires</option><option>Services gaming</option><option>Équipements</option><option>Autre</option></select></label>
-      <label>URL d'image (facultatif)<input id="productImage" type="url" placeholder="https://..."></label>
+      <label>Nom du produit
+        <input id="productTitle" required maxlength="100">
+      </label>
+      <label>Description
+        <textarea id="productDescription" required maxlength="1500"></textarea>
+      </label>
+      <label>Prix (USD)
+        <input id="productPrice" type="number" min="0.01" step="0.01" required>
+      </label>
+      <label>Catégorie
+        <select id="productCategory">
+          <option>Jeux et comptes</option>
+          <option>Accessoires</option>
+          <option>Services gaming</option>
+          <option>Équipements</option>
+          <option>Autre</option>
+        </select>
+      </label>
+      <label>URL d'image (facultatif)
+        <input id="productImage" type="url" placeholder="https://...">
+      </label>
       <button id="submitProductBtn" type="submit">Soumettre le produit</button>
     </form>
-    <p class="muted small">Les produits sont soumis à validation avant publication. Ne vendez que des biens et services autorisés par les règles des éditeurs de jeux.</p>
+    <p class="muted small">
+      Les produits sont soumis à validation avant publication.
+      Ne vendez que des biens et services autorisés par les règles des éditeurs de jeux.
+    </p>
   </section>
 
   <section id="shop" class="panel">
-    <div class="section-heading"><h2>🛒 Boutique GAMEX</h2><button id="refreshProducts" class="secondary">Actualiser</button></div>
-    <div id="products" class="cards"><p class="muted">Chargement des produits…</p></div>
+    <div class="section-heading">
+      <h2>🛒 Boutique GAMEX</h2>
+      <button id="refreshProducts" class="secondary">Actualiser</button>
+    </div>
+    <div id="products" class="cards">
+      <p class="muted">Chargement des produits…</p>
+    </div>
   </section>
 
   <section id="ordersPanel" class="panel" hidden>
-    <h2>📦 Mes commandes</h2><div id="orders"></div>
+    <h2>📦 Mes commandes</h2>
+    <div id="orders"></div>
   </section>
 
   <section id="adminPanel" class="panel" hidden>
     <h2>👑 Administration principale</h2>
     <p class="muted">Espace réservé au compte administrateur principal.</p>
-    <div class="admin-section"><h3>Demandes vendeurs</h3><div id="sellerRequests"></div></div>
-    <div class="admin-section"><h3>Produits à valider</h3><div id="pendingProducts"></div></div>
-    <div class="admin-section"><h3>Utilisateurs</h3><button id="loadUsers" class="secondary">Afficher les utilisateurs</button><div id="users"></div></div>
-    <div class="admin-section"><h3>Commandes</h3><div id="adminOrders"></div></div>
+
+    <div class="admin-section">
+      <h3>Demandes vendeurs</h3>
+      <div id="sellerRequests"></div>
+    </div>
+
+    <div class="admin-section">
+      <h3>Produits à valider</h3>
+      <div id="pendingProducts"></div>
+    </div>
+
+    <div class="admin-section">
+      <h3>Utilisateurs</h3>
+      <button id="loadUsers" class="secondary">Afficher les utilisateurs</button>
+      <div id="users"></div>
+    </div>
+
+    <div class="admin-section">
+      <h3>Commandes</h3>
+      <div id="adminOrders"></div>
+    </div>
   </section>
 
   <section id="champions" class="panel">
     <h2>🏆 GAMEX Champions</h2>
-    <p>Le module de tournois sera activé dans une prochaine version : inscriptions, équipes, calendrier, résultats et classements.</p>
+    <p>
+      Le module de tournois sera activé dans une prochaine version :
+      inscriptions, équipes, calendrier, résultats et classements.
+    </p>
   </section>
 
   <section class="panel">
     <h2>🎮 Nos univers</h2>
-    <div class="chips"><span>DLS</span><span>FC Mobile</span><span>eFootball</span><span>Free Fire</span><span>PUBG</span><span>COD Mobile</span><span>Jeux de course</span></div>
+    <div class="chips">
+      <span>DLS</span>
+      <span>FC Mobile</span>
+      <span>eFootball</span>
+      <span>Free Fire</span>
+      <span>PUBG</span>
+      <span>COD Mobile</span>
+      <span>Jeux de course</span>
+    </div>
   </section>
 </main>
-<footer>© <span id="year"></span> GAMEX. Achetez et vendez de façon responsable.</footer>
-<script type="module" src="./js/app.js"></script>
+
+<footer>
+  © <span id="year"></span> GAMEX. Achetez et vendez de façon responsable.
+</footer>
+
+<!-- Connexion au fichier app.js à la racine du projet -->
+<script type="module" src="./app.js"></script>
+
 </body>
 </html>
